@@ -42,17 +42,17 @@
   ],
   "videos": [
     {
-      "src": "/videos/amazon/water-softener-1.mp4",
+      "src": "/videos/amazon/water-conditioner-1.mp4",
       "poster": "/images/amazon/31j_5-kMNJL.jpg",
       "thumb": "/images/amazon/thumb/31j_5-kMNJL.jpg",
-      "title": "D'Cal - Hard Water Softener | For Complete House",
+      "title": "D'Cal - Hard Water Conditioner | For Complete House",
       "seconds": 50
     },
     {
-      "src": "/videos/amazon/water-softener-2.mp4",
+      "src": "/videos/amazon/water-conditioner-2.mp4",
       "poster": "/images/amazon/41qWXFnJgyL.jpg",
       "thumb": "/images/amazon/thumb/41qWXFnJgyL.jpg",
-      "title": "D'Cal Hard Water Softener",
+      "title": "D'Cal Hard Water Conditioner",
       "seconds": 71
     }
   ],

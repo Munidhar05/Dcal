@@ -32,26 +32,26 @@
       { "text": "Want it before Diwali? Order by {orderBy}", "before": "2026-11-08" },
       { "text": "{bestSave}% off the {bestName} · Now {bestPrice}", "link": "{bestLink}" },
       { "text": "Try the free Demo Kit and get {walletCredit} discount on purchase", "link": "/product/demo-kit" },
-      { "text": "Scrubbed the taps for Diwali? Hard-water stains keep coming back. Stop them at the tank.", "link": "/product/water-softener", "until": "2026-11-08" },
+      { "text": "Scrubbed the taps for Diwali? Hard-water stains keep coming back. Stop them at the tank.", "link": "/product/water-conditioner", "until": "2026-11-08" },
       { "text": "Every order dispatched within {dispatch} business days" },
       { "text": "82% of Indian homes have hard water. Check yours free.", "link": "/product/demo-kit" },
       { "text": "Arrived damaged? Free replacement if you tell us within {reportHours} hours", "link": "/shipping-returns" },
       { "text": "Baal jhad rahe hain? Shayad paani hard hai.", "link": "/product/shower-filter" },
       { "text": "No plumber needed. Install it yourself in minutes." },
       { "text": "{warrantyMonths}-month replacement warranty" },
-      { "text": "5-star reviews from real Amazon.in buyers", "link": "/product/water-softener" },
+      { "text": "5-star reviews from real Amazon.in buyers", "link": "/product/water-conditioner" },
       { "text": "Pehle test karo, phir kharido. Free Demo Kit.", "link": "/product/demo-kit" },
       { "text": "Secure payment through Razorpay: UPI, cards and net banking" },
       { "text": "Talk to Saathi in Telugu, Hindi or English. Tap the mic.", "needs": "voice" }
     ]
   },
   "products": {
-    "water-softener": {
+    "water-conditioner": {
       "cartridgeMonths": 12,
-      "hook": "White crust on your taps? That's calcium. The Softener stops it at the tank.",
+      "hook": "White crust on your taps? That's calcium. The Conditioner stops it at the tank.",
       "points": [
-        { "lead": "12+ months protection", "text": "one cartridge softens 50,000+ litres" },
-        { "lead": "One Softener, the whole house", "text": "every tap, shower and washing machine" },
+        { "lead": "12+ months protection", "text": "one cartridge conditions 50,000+ litres" },
+        { "lead": "One Conditioner, the whole house", "text": "every tap, shower and washing machine" },
         { "lead": "Protects your geyser", "text": "scale on the heater coil makes it work harder" },
         { "lead": "Zero electricity", "text": "works during power cuts" },
         { "lead": "NABL lab certified", "text": "99% scale minimization verified" },

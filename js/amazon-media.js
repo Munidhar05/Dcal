@@ -23,7 +23,7 @@
   var STEP = 24;    // added per "Show more"
 
   // <slug>.json is the gallery + reviewCount/reviewPages. The reviews themselves
-  // (1,700+ for the softener) sit in <slug>-reviews-<n>.json, 150 a file: the
+  // (1,700+ for the conditioner) sit in <slug>-reviews-<n>.json, 150 a file: the
   // server sends no gzip, so one file would be ~600 KB on a phone. Page 1 comes
   // when the reviews are near, each next one only when "Show more" runs past it.
   var cache = {};

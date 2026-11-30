@@ -1,6 +1,6 @@
 /* =========================================================
-   D'Cal — Hospital Water Softener Landing
-   Interactions & lead capture
+   D'Cal — Hotel Water Conditioner Landing
+   Interactions, cost calculator & lead capture
 ========================================================= */
 (function () {
   "use strict";
@@ -9,11 +9,11 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* footer year */
+  /* ---------- Footer year ---------- */
   var yearEl = $("#year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* navbar + progress + mobile CTA */
+  /* ---------- Navbar + scroll progress + mobile CTA ---------- */
   var navbar = $("#navbar");
   var progress = $("#scrollProgress");
   var mobileCta = $("#mobileCta");
@@ -26,9 +26,11 @@
       var h = document.documentElement.scrollHeight - window.innerHeight;
       progress.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
     }
+    // show sticky mobile CTA only after the hero has scrolled past
     if (mobileCta && hero) {
       var past = y > hero.offsetHeight * 0.6;
-      var lead = $("#lead"), formVisible = false;
+      var lead = $("#lead");
+      var formVisible = false;
       if (lead) {
         var r = lead.getBoundingClientRect();
         formVisible = r.top < window.innerHeight * 0.8 && r.bottom > 0;
@@ -36,12 +38,14 @@
       mobileCta.style.transform = (past && !formVisible) ? "translateY(0)" : "translateY(110%)";
     }
   }
+  if (mobileCta) mobileCta.style.transition = "transform .4s cubic-bezier(.16,.8,.3,1)";
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
   onScroll();
 
-  /* mobile nav */
-  var navToggle = $("#navToggle"), navLinks = $("#navLinks");
+  /* ---------- Mobile nav ---------- */
+  var navToggle = $("#navToggle");
+  var navLinks = $("#navLinks");
   function setNav(open) {
     if (navLinks) navLinks.classList.toggle("open", open);
     if (navToggle) navToggle.classList.toggle("active", open);
@@ -77,7 +81,7 @@
     sync();
   })();
 
-  /* smooth scroll */
+  /* ---------- Smooth-scroll for in-page anchors ---------- */
   $$('a[href^="#"]').forEach(function (link) {
     link.addEventListener("click", function (e) {
       var id = link.getAttribute("href");
@@ -90,7 +94,7 @@
     });
   });
 
-  /* scroll reveal (auto-stagger) */
+  /* ---------- Scroll reveal (auto-stagger siblings) ---------- */
   var reveals = $$(".reveal");
   (function stagger() {
     var groups = [];
@@ -106,20 +110,24 @@
       g.items.forEach(function (el, i) { el.setAttribute("data-delay", Math.min(i * 85, 520)); });
     });
   })();
+
   if ("IntersectionObserver" in window && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          var el = entry.target, delay = parseInt(el.getAttribute("data-delay") || "0", 10);
+          var el = entry.target;
+          var delay = parseInt(el.getAttribute("data-delay") || "0", 10);
           setTimeout(function () { el.classList.add("in"); }, delay);
           io.unobserve(el);
         }
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
     reveals.forEach(function (el) { io.observe(el); });
-  } else { reveals.forEach(function (el) { el.classList.add("in"); }); }
+  } else {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  }
 
-  /* animated counters */
+  /* ---------- Animated counters (with suffix) ---------- */
   var stats = $$(".roi-num");
   function animateCount(el) {
     var target = parseInt(el.getAttribute("data-count") || "0", 10);
@@ -144,7 +152,36 @@
     stats.forEach(function (el) { statIo.observe(el); });
   }
 
-  /* FAQ single-open */
+  /* ---------- Hero cost ticker (₹50k → ₹1L → ₹2L) ---------- */
+  var ticker = $("#costTicker");
+  if (ticker && !reduceMotion) {
+    var amounts = ["₹50,000", "₹1,00,000", "₹2,00,000"];
+    var idx = 0;
+    setInterval(function () {
+      idx = (idx + 1) % amounts.length;
+      ticker.style.transition = "opacity .3s, transform .3s";
+      ticker.style.opacity = "0";
+      ticker.style.transform = "translateY(-8px)";
+      setTimeout(function () {
+        ticker.textContent = amounts[idx];
+        ticker.style.opacity = "1";
+        ticker.style.transform = "translateY(0)";
+      }, 300);
+    }, 1800);
+  }
+
+  /* ---------- Hero parallax ---------- */
+  var orb = $(".product-orb");
+  if (orb && hero && window.matchMedia("(pointer:fine)").matches && !reduceMotion) {
+    hero.addEventListener("mousemove", function (e) {
+      var dx = (e.clientX - window.innerWidth / 2) / (window.innerWidth / 2);
+      var dy = (e.clientY - window.innerHeight / 2) / (window.innerHeight / 2);
+      orb.style.transform = "translate(" + dx * 14 + "px," + dy * 14 + "px)";
+    });
+    hero.addEventListener("mouseleave", function () { orb.style.transform = "translate(0,0)"; });
+  }
+
+  /* ---------- FAQ single-open ---------- */
   var faqItems = $$(".faq-item");
   faqItems.forEach(function (item) {
     item.addEventListener("toggle", function () {
@@ -152,12 +189,75 @@
     });
   });
 
-  /* lead form -> /api/dealership (public, no login; emails sales + confirmation,
-     lands in admin "Dealers" tab). Tagged clearly as an education/campus lead. */
+  /* ---------- Cost of Hard Water Calculator ----------
+     Per-room, per-month hidden cost of hard water (₹), based on typical
+     Indian hospitality maintenance data. Multiplied by rooms & a hardness
+     factor. D'Cal recovers ~72% of the recurring damage/waste. */
+  var PER_ROOM = { fittings: 95, plumbing: 70, boiler: 85, laundry: 110, cleaning: 55 };
+  var RECOVER = 0.72;
+
+  var roomsRange = $("#roomsRange");
+  var roomsOut = $("#roomsOut");
+  var hardnessSeg = $("#hardnessSeg");
+  var monthlyLossEl = $("#monthlyLoss");
+  var yearlyLossEl = $("#yearlyLoss");
+  var saveAmtEl = $("#saveAmt");
+  var breakdownEl = $("#calcBreakdown");
+
+  var hardnessMult = 1;
+
+  function inr(n) {
+    n = Math.round(n);
+    // Indian grouping (xx,xx,xxx)
+    var s = String(n), last3 = s.slice(-3), rest = s.slice(0, -3);
+    if (rest) last3 = "," + last3;
+    rest = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ",");
+    return "₹" + rest + last3;
+  }
+
+  function renderCalc() {
+    if (!roomsRange) return;
+    var rooms = parseInt(roomsRange.value, 10);
+    if (roomsOut) roomsOut.textContent = rooms;
+    var total = 0, parts = {};
+    Object.keys(PER_ROOM).forEach(function (k) {
+      var v = PER_ROOM[k] * rooms * hardnessMult;
+      parts[k] = v; total += v;
+    });
+    if (monthlyLossEl) monthlyLossEl.textContent = inr(total);
+    if (yearlyLossEl) yearlyLossEl.textContent = inr(total * 12);
+    if (saveAmtEl) saveAmtEl.textContent = inr(total * RECOVER);
+    if (breakdownEl) {
+      $$("strong[data-key]", breakdownEl).forEach(function (el) {
+        var k = el.getAttribute("data-key");
+        if (parts[k] != null) el.textContent = inr(parts[k]);
+      });
+    }
+  }
+
+  if (roomsRange) roomsRange.addEventListener("input", renderCalc);
+  if (hardnessSeg) {
+    $$("button", hardnessSeg).forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$("button", hardnessSeg).forEach(function (x) { x.classList.remove("active"); });
+        b.classList.add("active");
+        hardnessMult = parseFloat(b.getAttribute("data-mult")) || 1;
+        renderCalc();
+      });
+    });
+  }
+  renderCalc();
+
+  /* ---------- Lead form -> /api/dealership ----------
+     Reuses the public dealership endpoint: it stores the lead (admin "Dealers"
+     tab), emails the sales team and sends the hotel a confirmation. We map the
+     hotel fields onto the endpoint's schema and tag it clearly as a hotel lead. */
   var API_BASE = (typeof window !== "undefined" && window.DCAL_API_BASE) || "";
-  var form = $("#campusForm"), note = $("#formNote");
+  var form = $("#hotelForm");
+  var note = $("#formNote");
 
   if (form) {
+    // Pincode -> auto-fill City (India Post API)
     var pin = form.querySelector('[name="pincode"]');
     var pinNote = form.querySelector("[data-pin-note]");
     if (pin) {
@@ -167,7 +267,7 @@
       });
     }
     function lookupPin(code) {
-      if (pinNote) { pinNote.textContent = "Detecting location…"; pinNote.style.color = "#59627f"; }
+      if (pinNote) { pinNote.textContent = "Detecting location…"; pinNote.style.color = "#64748B"; }
       fetch("https://api.postalpincode.in/pincode/" + code)
         .then(function (r) { return r.json(); })
         .then(function (d) {
@@ -217,9 +317,10 @@
     function showThanks(queued) {
       form.reset();
       if (pinNote) pinNote.textContent = "";
+      renderCalc();
       if (note) {
         note.innerHTML = queued
-          ? "✅ We saved your request. Our water expert will call you soon. If not, please call or WhatsApp <b>86229 09192</b>."
+          ? "✅ We saved your request. Our expert will call you soon. If not, please call or WhatsApp <b>86229 09192</b>."
           : noteOkHtml;
         note.hidden = false;
         note.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
@@ -229,9 +330,11 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
+
       var raw = {};
       new FormData(form).forEach(function (v, k) { raw[k] = (v || "").toString().trim(); });
 
+      // Map hotel fields onto the dealership endpoint's schema.
       var payload = {
         fullName: raw.fullName,
         businessName: raw.businessName,
@@ -240,12 +343,11 @@
         city: raw.city,
         pincode: raw.pincode,
         state: form._detectedState || "",
-        businessType: "Campus – " + (raw.institutionType || "Education"),
-        currentProducts: raw.strength || "",
-        message: "[CAMPUS WATER CONSULTATION] Institution: " + (raw.businessName || "-")
-          + " | Type: " + (raw.institutionType || "-")
-          + " | Students/Strength: " + (raw.strength || "-")
-          + (raw.hostel ? " | Hostel: " + raw.hostel : "")
+        businessType: "Hotel – " + (raw.propertyType || "Hotel"),
+        currentProducts: raw.rooms || "",
+        message: "[HOTEL WATER ANALYSIS] Property: " + (raw.businessName || "-")
+          + " | Type: " + (raw.propertyType || "-")
+          + " | Rooms: " + (raw.rooms || "-")
           + (raw.notes ? " | Notes: " + raw.notes : "")
       };
 
