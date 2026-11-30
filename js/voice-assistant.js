@@ -261,11 +261,14 @@
   /* ---- PRODUCT CATALOG (drives per-product voice commands) ---- */
   var PRODUCTS = [
     {
-      slug: 'water-softener', price: 3960, rating: 4.9,
-      title: { te: 'ఇంటి వాటర్ సాఫ్ట్‌నర్', hi: 'घर का वाटर सॉफ्टनर', en: 'home Water Softener' },
-      kw: ['water softener', 'softener', 'whole house', 'independent house', 'house softener', 'soft water', 'hard water machine',
-           'వాటర్ సాఫ్ట్‌నర్', 'సాఫ్ట్‌నర్', 'ఇంటి సాఫ్ట్‌నర్', 'మృదు నీరు',
-           'वाटर सॉफ्टनर', 'सॉफ्टनर', 'घर सॉफ्टनर', 'नरम पानी']
+      slug: 'water-conditioner', price: 3960, rating: 4.9,
+      title: { te: 'ఇంటి వాటర్ కండిషనర్', hi: 'घर का वाटर कंडीशनर', en: 'home Water Conditioner' },
+      // the old name, softener, stays in what she UNDERSTANDS (customers will say it
+      // for years); it is in nothing she says or shows
+      kw: ['water conditioner', 'conditioner', 'whole house', 'independent house', 'house conditioner', 'soft water', 'hard water machine',
+           'water softener', 'softener', 'house softener',
+           'వాటర్ కండిషనర్', 'కండిషనర్', 'ఇంటి కండిషనర్', 'మృదు నీరు', 'వాటర్ సాఫ్ట్‌నర్', 'సాఫ్ట్‌నర్', 'ఇంటి సాఫ్ట్‌నర్',
+           'वाटर कंडीशनर', 'वॉटर कंडीशनर', 'कंडीशनर', 'कंडिशनर', 'घर कंडीशनर', 'नरम पानी', 'वाटर सॉफ्टनर', 'सॉफ्टनर', 'घर सॉफ्टनर']
     },
     {
       slug: 'shower-filter', price: 1699, rating: 4.8,
@@ -337,9 +340,9 @@
         en: ['price', 'cost', 'how much', 'rate', 'rates', 'prices']
       },
       reply: {
-        te: 'మా ధరలు: ఇంటి వాటర్ సాఫ్ట్‌నర్ ₹3960. షవర్ ఫిల్టర్ ₹1699. ట్యాప్ ఫిల్టర్ ₹1799. వాషింగ్ మెషిన్ బాల్ ₹599. ట్యాప్ అండ్ టైల్ క్లీనర్ ₹300. అన్నీ చూడటానికి పేజీ తెరుస్తున్నాను.',
-        hi: 'हमारे दाम: घर का वाटर सॉफ्टनर ₹3960। शॉवर फ़िल्टर ₹1699। टैप फ़िल्टर ₹1799। वॉशिंग मशीन बॉल ₹599। टैप और टाइल क्लीनर ₹300। सब देखने के लिए पेज खोल रही हूँ।',
-        en: 'Our prices: the home Water Softener is ₹3960. The Shower Filter is ₹1699 and the Tap Filter ₹1799. The Washing Machine Ball is ₹599. The Tap and Tile Cleaner is ₹300. I am opening the page so you can see all of them.'
+        te: 'మా ధరలు: ఇంటి వాటర్ కండిషనర్ ₹3960. షవర్ ఫిల్టర్ ₹1699. ట్యాప్ ఫిల్టర్ ₹1799. వాషింగ్ మెషిన్ బాల్ ₹599. ట్యాప్ అండ్ టైల్ క్లీనర్ ₹300. అన్నీ చూడటానికి పేజీ తెరుస్తున్నాను.',
+        hi: 'हमारे दाम: घर का वाटर कंडीशनर ₹3960। शॉवर फ़िल्टर ₹1699। टैप फ़िल्टर ₹1799। वॉशिंग मशीन बॉल ₹599। टैप और टाइल क्लीनर ₹300। सब देखने के लिए पेज खोल रही हूँ।',
+        en: 'Our prices: the home Water Conditioner is ₹3960. The Shower Filter is ₹1699 and the Tap Filter ₹1799. The Washing Machine Ball is ₹599. The Tap and Tile Cleaner is ₹300. I am opening the page so you can see all of them.'
       },
       go: '/collection', delay: 6500
     },
@@ -401,9 +404,9 @@
         en: ['products', 'what do you sell', 'items', 'show me', 'catalogue', 'catalog', 'collection', 'what do you have']
       },
       reply: {
-        te: 'మేము గట్టి నీటి సమస్యలకు పరిష్కారాలు అమ్ముతాము: ఇంటి వాటర్ సాఫ్ట్‌నర్, షవర్ ఫిల్టర్, ట్యాప్ ఫిల్టర్, వాషింగ్ మెషిన్ బాల్, మరియు ట్యాప్ అండ్ టైల్ క్లీనర్. అన్నీ చూపిస్తున్నాను.',
-        hi: 'हम कठोर पानी की समस्या के समाधान बेचते हैं: घर का वाटर सॉफ्टनर, शॉवर फ़िल्टर, टैप फ़िल्टर, वॉशिंग मशीन बॉल, और टैप एवं टाइल क्लीनर। सब दिखा रही हूँ।',
-        en: 'We sell solutions for hard water problems: a home Water Softener, Shower Filter, Tap Filter, Washing Machine Ball, and a Tap and Tile Cleaner. I am showing you all of them.'
+        te: 'మేము గట్టి నీటి సమస్యలకు పరిష్కారాలు అమ్ముతాము: ఇంటి వాటర్ కండిషనర్, షవర్ ఫిల్టర్, ట్యాప్ ఫిల్టర్, వాషింగ్ మెషిన్ బాల్, మరియు ట్యాప్ అండ్ టైల్ క్లీనర్. అన్నీ చూపిస్తున్నాను.',
+        hi: 'हम कठोर पानी की समस्या के समाधान बेचते हैं: घर का वाटर कंडीशनर, शॉवर फ़िल्टर, टैप फ़िल्टर, वॉशिंग मशीन बॉल, और टैप एवं टाइल क्लीनर। सब दिखा रही हूँ।',
+        en: 'We sell solutions for hard water problems: a home Water Conditioner, Shower Filter, Tap Filter, Washing Machine Ball, and a Tap and Tile Cleaner. I am showing you all of them.'
       },
       go: '/collection', delay: 5200
     },
@@ -457,18 +460,18 @@
       go: '/', delay: 2200
     },
 
-    /* ---- WHAT IS DCAL / ABOUT / WATER SOFTENER ---- */
+    /* ---- WHAT IS DCAL / ABOUT / WATER CONDITIONER ---- */
     {
       id: 'about',
       kw: {
-        te: ['డీకాల్ అంటే', 'ఏమిటి', 'వాటర్ సాఫ్ట్‌నర్ అంటే', 'గట్టి నీరు', 'కఠిన నీరు', 'about', 'dcal ante', 'hard water'],
-        hi: ['डीकाल क्या', 'क्या है', 'वाटर सॉफ्टनर क्या', 'कठोर पानी', 'खारा पानी', 'about', 'kya hai', 'hard water'],
-        en: ['what is dcal', 'about', 'what is water softener', 'hard water', 'about you', 'who are you', 'what is this']
+        te: ['డీకాల్ అంటే', 'ఏమిటి', 'వాటర్ కండిషనర్ అంటే', 'గట్టి నీరు', 'కఠిన నీరు', 'about', 'dcal ante', 'hard water'],
+        hi: ['डीकाल क्या', 'क्या है', 'वाटर कंडीशनर क्या', 'कठोर पानी', 'खारा पानी', 'about', 'kya hai', 'hard water'],
+        en: ['what is dcal', 'about', 'what is water conditioner', 'hard water', 'about you', 'who are you', 'what is this']
       },
       reply: {
-        te: 'డీకాల్ గట్టి నీటి సమస్యలను పరిష్కరిస్తుంది. గట్టి నీరు చర్మం, జుట్టు, పంపులు మరియు వాషింగ్ మెషిన్‌లను పాడు చేస్తుంది. మా ఫిల్టర్లు మరియు సాఫ్ట్‌నర్ నీటిని మృదువుగా చేస్తాయి. మరింత తెలుసుకోవాలంటే ఉత్పత్తులు చూడండి.',
-        hi: 'डीकाल कठोर पानी की समस्या हल करता है। कठोर पानी त्वचा, बाल, नल और वॉशिंग मशीन को खराब करता है। हमारे फ़िल्टर और सॉफ्टनर पानी को मुलायम बनाते हैं। और जानने के लिए उत्पाद देखें।',
-        en: "D'Cal solves hard water problems. Hard water damages your skin, hair, taps and washing machine. Our filters and softener make the water soft. See our products to learn more."
+        te: 'డీకాల్ గట్టి నీటి సమస్యలను పరిష్కరిస్తుంది. గట్టి నీరు చర్మం, జుట్టు, పంపులు మరియు వాషింగ్ మెషిన్‌లను పాడు చేస్తుంది. మా ఫిల్టర్లు మరియు కండిషనర్ నీటిని మృదువుగా చేస్తాయి. మరింత తెలుసుకోవాలంటే ఉత్పత్తులు చూడండి.',
+        hi: 'डीकाल कठोर पानी की समस्या हल करता है। कठोर पानी त्वचा, बाल, नल और वॉशिंग मशीन को खराब करता है। हमारे फ़िल्टर और कंडीशनर पानी को मुलायम बनाते हैं। और जानने के लिए उत्पाद देखें।',
+        en: "D'Cal solves hard water problems. Hard water damages your skin, hair, taps and washing machine. Our filters and conditioner make the water soft. See our products to learn more."
       },
       go: '/collection', delay: 6000
     },
@@ -512,9 +515,9 @@
         en: ['warranty', 'guarantee', 'how many years', 'warranty period']
       },
       reply: {
-        te: 'డిక్యాల్ కు 6 నెలల రీప్లేస్‌మెంట్ వారంటీ ఉంది, లోపం ఉన్న ప్రోడక్ట్‌ను ఉచితంగా మార్చి ఇస్తాము. కార్ట్రిడ్జ్ ఎంత కాలం పని చేస్తుందనేది వేరు: వాటర్ సాఫ్ట్‌నర్ 10 నుండి 12 నెలలు, షవర్ మరియు ట్యాప్ ఫిల్టర్ 6 నెలలు.',
-        hi: 'डीकाल पर 6 महीने की रिप्लेसमेंट वारंटी है, खराब प्रोडक्ट फ्री में बदला जाता है। कार्ट्रिज कितना चलता है वो अलग है: वॉटर सॉफ्टनर 10 से 12 महीने, शावर और टैप फिल्टर 6 महीने।',
-        en: 'D\'Cal has a 6-month replacement warranty: a defective product is replaced free. How long the cartridge lasts is separate: Water Softener 10 to 12 months, Shower and Tap Filter 6 months.'
+        te: 'డిక్యాల్ కు 6 నెలల రీప్లేస్‌మెంట్ వారంటీ ఉంది, లోపం ఉన్న ప్రోడక్ట్‌ను ఉచితంగా మార్చి ఇస్తాము. కార్ట్రిడ్జ్ ఎంత కాలం పని చేస్తుందనేది వేరు: వాటర్ కండిషనర్ 10 నుండి 12 నెలలు, షవర్ మరియు ట్యాప్ ఫిల్టర్ 6 నెలలు.',
+        hi: 'डीकाल पर 6 महीने की रिप्लेसमेंट वारंटी है, खराब प्रोडक्ट फ्री में बदला जाता है। कार्ट्रिज कितना चलता है वो अलग है: वॉटर कंडीशनर 10 से 12 महीने, शावर और टैप फिल्टर 6 महीने।',
+        en: 'D\'Cal has a 6-month replacement warranty: a defective product is replaced free. How long the cartridge lasts is separate: Water Conditioner 10 to 12 months, Shower and Tap Filter 6 months.'
       }
     },
 
@@ -719,9 +722,9 @@
         en: ['review', 'reviews', 'rating', 'ratings', 'star', 'stars', 'how many reviews', 'how many stars', 'customer reviews', 'product reviews', 'feedback', 'testimonial', 'testimonials', 'how many people bought']
       },
       reply: {
-        te: 'మా ఉత్పత్తులకు చాలా మంచి రేటింగ్ ఉంది — వాటర్ సాఫ్ట్‌నర్ 4.9 స్టార్లు, మిగతా అన్నీ 4.6 నుండి 4.8 స్టార్లు, 12,840+ రివ్యూలు. ప్రతి ఉత్పత్తి పేజీలో రేటింగ్ చూడవచ్చు.',
-        hi: 'हमारे उत्पादों की बहुत अच्छी रेटिंग है — वाटर सॉफ्टनर 4.9 स्टार, बाकी सभी 4.6 से 4.8 स्टार, 12,840+ रिव्यू। हर उत्पाद पेज पर रेटिंग देख सकते हैं।',
-        en: 'Our products are rated very highly — the Water Softener is 4.9 stars, and the others are 4.6 to 4.8 stars, with 12,840+ reviews. You can see the rating on each product page.'
+        te: 'మా ఉత్పత్తులకు చాలా మంచి రేటింగ్ ఉంది — వాటర్ కండిషనర్ 4.9 స్టార్లు, మిగతా అన్నీ 4.6 నుండి 4.8 స్టార్లు, 12,840+ రివ్యూలు. ప్రతి ఉత్పత్తి పేజీలో రేటింగ్ చూడవచ్చు.',
+        hi: 'हमारे उत्पादों की बहुत अच्छी रेटिंग है — वाटर कंडीशनर 4.9 स्टार, बाकी सभी 4.6 से 4.8 स्टार, 12,840+ रिव्यू। हर उत्पाद पेज पर रेटिंग देख सकते हैं।',
+        en: 'Our products are rated very highly — the Water Conditioner is 4.9 stars, and the others are 4.6 to 4.8 stars, with 12,840+ reviews. You can see the rating on each product page.'
       },
       go: '/collection', delay: 6500
     },
@@ -737,9 +740,9 @@
       reply: {
         // per product: "a full year" said of everything is how the Tap Filter
         // (6 months) got a 365-day promise on 11 Oct 2026
-        te: 'డిక్యాల్ కు విద్యుత్తు అవసరం లేదు, రసాయనాలు అవసరం లేదు, నిర్వహణ అవసరం లేదు. వాటర్ సాఫ్ట్‌నర్ కార్ట్రిడ్జ్ 10 నుండి 12 నెలలు, షవర్ మరియు ట్యాప్ ఫిల్టర్ కార్ట్రిడ్జ్ 6 నెలలు పని చేస్తాయి.',
-        hi: 'डीकाल को न बिजली चाहिए, न केमिकल, न रखरखाव। वॉटर सॉफ्टनर का कार्ट्रिज 10 से 12 महीने चलता है, शावर और टैप फिल्टर का 6 महीने।',
-        en: 'D\'Cal needs no electricity, no chemicals and no maintenance. The Water Softener cartridge lasts 10 to 12 months; the Shower and Tap Filter cartridges last 6 months.'
+        te: 'డిక్యాల్ కు విద్యుత్తు అవసరం లేదు, రసాయనాలు అవసరం లేదు, నిర్వహణ అవసరం లేదు. వాటర్ కండిషనర్ కార్ట్రిడ్జ్ 10 నుండి 12 నెలలు, షవర్ మరియు ట్యాప్ ఫిల్టర్ కార్ట్రిడ్జ్ 6 నెలలు పని చేస్తాయి.',
+        hi: 'डीकाल को न बिजली चाहिए, न केमिकल, न रखरखाव। वॉटर कंडीशनर का कार्ट्रिज 10 से 12 महीने चलता है, शावर और टैप फिल्टर का 6 महीने।',
+        en: 'D\'Cal needs no electricity, no chemicals and no maintenance. The Water Conditioner cartridge lasts 10 to 12 months; the Shower and Tap Filter cartridges last 6 months.'
       }
     },
 
@@ -844,12 +847,12 @@
       kw: {
         te: ['హోటల్', 'రిసార్ట్', 'లాడ్జ్', 'hotel', 'resort'],
         hi: ['होटल', 'रिसॉर्ट', 'लॉज', 'hotel', 'resort'],
-        en: ['hotel', 'resort', 'lodge', 'hotel water softener']
+        en: ['hotel', 'resort', 'lodge', 'hotel water conditioner']
       },
       reply: {
-        te: 'హోటళ్లు, రిసార్ట్‌ల కోసం మా కమర్షియల్ వాటర్ సాఫ్ట్‌నర్ ప్రతి గది, బాత్రూం, బాయిలర్‌ను గట్టి నీటి నుండి కాపాడుతుంది, స్కేల్ దాదాపు 72 శాతం తగ్గిస్తుంది — తక్కువ ఖర్చు, సంతోషంగా ఉండే అతిథులు. మీ హోటల్‌లో ఉచిత వాటర్ టెస్ట్ చేస్తాము, విద్యుత్తు అవసరం లేదు. హోటల్ పేజీ తెరుస్తున్నాను, లేదా ' + PHONE + '.',
-        hi: 'होटल और रिसॉर्ट के लिए हमारा कमर्शियल वाटर सॉफ्टनर हर कमरे, बाथरूम और बॉयलर को हार्ड वाटर से बचाता है, स्केल लगभग 72 प्रतिशत कम करता है — कम खर्च और खुश मेहमान। हम आपके होटल पर फ्री वाटर टेस्ट करते हैं, बिजली की ज़रूरत नहीं। होटल पेज खोल रही हूँ, या ' + PHONE + '।',
-        en: 'For hotels and resorts we have a commercial water softener that protects every room, bathroom and boiler from hard water, cutting scale by about 72 percent — so lower running costs and happier guests. We give a free water test at your hotel and it needs no electricity. I am opening the hotel page, or call ' + PHONE + '.'
+        te: 'హోటళ్లు, రిసార్ట్‌ల కోసం మా కమర్షియల్ వాటర్ కండిషనర్ ప్రతి గది, బాత్రూం, బాయిలర్‌ను గట్టి నీటి నుండి కాపాడుతుంది, స్కేల్ దాదాపు 72 శాతం తగ్గిస్తుంది — తక్కువ ఖర్చు, సంతోషంగా ఉండే అతిథులు. మీ హోటల్‌లో ఉచిత వాటర్ టెస్ట్ చేస్తాము, విద్యుత్తు అవసరం లేదు. హోటల్ పేజీ తెరుస్తున్నాను, లేదా ' + PHONE + '.',
+        hi: 'होटल और रिसॉर्ट के लिए हमारा कमर्शियल वाटर कंडीशनर हर कमरे, बाथरूम और बॉयलर को हार्ड वाटर से बचाता है, स्केल लगभग 72 प्रतिशत कम करता है — कम खर्च और खुश मेहमान। हम आपके होटल पर फ्री वाटर टेस्ट करते हैं, बिजली की ज़रूरत नहीं। होटल पेज खोल रही हूँ, या ' + PHONE + '।',
+        en: 'For hotels and resorts we have a commercial water conditioner that protects every room, bathroom and boiler from hard water, cutting scale by about 72 percent — so lower running costs and happier guests. We give a free water test at your hotel and it needs no electricity. I am opening the hotel page, or call ' + PHONE + '.'
       },
       go: '/hotel/', delay: 9000
     },
@@ -860,12 +863,12 @@
       kw: {
         te: ['హాస్పిటల్', 'ఆసుపత్రి', 'క్లినిక్', 'hospital', 'clinic'],
         hi: ['हॉस्पिटल', 'अस्पताल', 'क्लिनिक', 'hospital', 'clinic'],
-        en: ['hospital', 'clinic', 'nursing home', 'hospital water softener']
+        en: ['hospital', 'clinic', 'nursing home', 'hospital water conditioner']
       },
       reply: {
-        te: 'ఆసుపత్రులు, మెడికల్ కాలేజీలు, నర్సింగ్ హోమ్‌ల కోసం మా కమర్షియల్ వాటర్ సాఫ్ట్‌నర్ ట్యాప్‌లు, పైపులు, బాయిలర్లు, లాండ్రీ, మెడికల్ మెషీన్లను గట్టి నీటి నుండి కాపాడుతుంది — దాదాపు 72 శాతం తక్కువ స్కేల్. మీ దగ్గర ఉచిత వాటర్ చెక్ చేస్తాము, విద్యుత్తు అవసరం లేదు. ఆసుపత్రి పేజీ తెరుస్తున్నాను, లేదా ' + PHONE + '.',
-        hi: 'अस्पताल, मेडिकल कॉलेज और नर्सिंग होम के लिए हमारा कमर्शियल वाटर सॉफ्टनर नल, पाइप, बॉयलर, लॉन्ड्री और मेडिकल मशीनों को हार्ड वाटर से बचाता है — लगभग 72 प्रतिशत कम स्केल। हम आपके यहाँ फ्री वाटर चेक करते हैं, बिजली की ज़रूरत नहीं। अस्पताल पेज खोल रही हूँ, या ' + PHONE + '।',
-        en: 'For hospitals, medical colleges and nursing homes we have a commercial water softener that protects taps, pipes, boilers, laundry and medical machines from hard water — about 72 percent less scale and damage. We give a free water check at your site and it needs no electricity. I am opening the hospital page, or call ' + PHONE + '.'
+        te: 'ఆసుపత్రులు, మెడికల్ కాలేజీలు, నర్సింగ్ హోమ్‌ల కోసం మా కమర్షియల్ వాటర్ కండిషనర్ ట్యాప్‌లు, పైపులు, బాయిలర్లు, లాండ్రీ, మెడికల్ మెషీన్లను గట్టి నీటి నుండి కాపాడుతుంది — దాదాపు 72 శాతం తక్కువ స్కేల్. మీ దగ్గర ఉచిత వాటర్ చెక్ చేస్తాము, విద్యుత్తు అవసరం లేదు. ఆసుపత్రి పేజీ తెరుస్తున్నాను, లేదా ' + PHONE + '.',
+        hi: 'अस्पताल, मेडिकल कॉलेज और नर्सिंग होम के लिए हमारा कमर्शियल वाटर कंडीशनर नल, पाइप, बॉयलर, लॉन्ड्री और मेडिकल मशीनों को हार्ड वाटर से बचाता है — लगभग 72 प्रतिशत कम स्केल। हम आपके यहाँ फ्री वाटर चेक करते हैं, बिजली की ज़रूरत नहीं। अस्पताल पेज खोल रही हूँ, या ' + PHONE + '।',
+        en: 'For hospitals, medical colleges and nursing homes we have a commercial water conditioner that protects taps, pipes, boilers, laundry and medical machines from hard water — about 72 percent less scale and damage. We give a free water check at your site and it needs no electricity. I am opening the hospital page, or call ' + PHONE + '.'
       },
       go: '/hospital/', delay: 9000
     },
@@ -878,15 +881,15 @@
         hi: ['कैंपस', 'अपार्टमेंट', 'स्कूल', 'कॉलेज', 'हॉस्टल', 'campus', 'apartment', 'school', 'college'],
         en: ['campus', 'apartment', 'apartments', 'school', 'college', 'hostel', 'building', 'society',
              // compound phrasings so B2B beats the individual product name
-             'apartment water softener', 'school water softener', 'college water softener',
-             'society water softener', 'building water softener', 'campus water softener',
-             'water softener for apartment', 'water softener for building', 'water softener for school',
-             'water softener for society', 'water softener for college']
+             'apartment water conditioner', 'school water conditioner', 'college water conditioner',
+             'society water conditioner', 'building water conditioner', 'campus water conditioner',
+             'water conditioner for apartment', 'water conditioner for building', 'water conditioner for school',
+             'water conditioner for society', 'water conditioner for college']
       },
       reply: {
-        te: 'పాఠశాలలు, కళాశాలలు, హాస్టళ్లు, అపార్ట్‌మెంట్లు, క్యాంపస్‌ల కోసం మా కమర్షియల్ వాటర్ సాఫ్ట్‌నర్ వాష్‌రూమ్‌లు, హాస్టళ్లు, వంటగదులు, పైపులను కాపాడుతుంది — స్కేల్, మరమ్మతులు దాదాపు 72 శాతం తగ్గిస్తుంది. మొత్తం క్యాంపస్‌కు ఒకే సిస్టమ్, ఉచిత వాటర్ చెక్, విద్యుత్తు అవసరం లేదు. క్యాంపస్ పేజీ తెరుస్తున్నాను, లేదా ' + PHONE + '.',
-        hi: 'स्कूल, कॉलेज, हॉस्टल, अपार्टमेंट और कैंपस के लिए हमारा कमर्शियल वाटर सॉफ्टनर वॉशरूम, हॉस्टल, किचन और पाइप को बचाता है — स्केल और मरम्मत लगभग 72 प्रतिशत कम। पूरे कैंपस के लिए एक सिस्टम, फ्री वाटर चेक, बिजली की ज़रूरत नहीं। कैंपस पेज खोल रही हूँ, या ' + PHONE + '।',
-        en: 'For schools, colleges, hostels, apartments and campuses we have a commercial water softener that protects washrooms, hostels, kitchens and pipes — cutting scale and repairs by about 72 percent. One system for the whole campus, a free water check, and no electricity needed. I am opening the campus page, or call ' + PHONE + '.'
+        te: 'పాఠశాలలు, కళాశాలలు, హాస్టళ్లు, అపార్ట్‌మెంట్లు, క్యాంపస్‌ల కోసం మా కమర్షియల్ వాటర్ కండిషనర్ వాష్‌రూమ్‌లు, హాస్టళ్లు, వంటగదులు, పైపులను కాపాడుతుంది — స్కేల్, మరమ్మతులు దాదాపు 72 శాతం తగ్గిస్తుంది. మొత్తం క్యాంపస్‌కు ఒకే సిస్టమ్, ఉచిత వాటర్ చెక్, విద్యుత్తు అవసరం లేదు. క్యాంపస్ పేజీ తెరుస్తున్నాను, లేదా ' + PHONE + '.',
+        hi: 'स्कूल, कॉलेज, हॉस्टल, अपार्टमेंट और कैंपस के लिए हमारा कमर्शियल वाटर कंडीशनर वॉशरूम, हॉस्टल, किचन और पाइप को बचाता है — स्केल और मरम्मत लगभग 72 प्रतिशत कम। पूरे कैंपस के लिए एक सिस्टम, फ्री वाटर चेक, बिजली की ज़रूरत नहीं। कैंपस पेज खोल रही हूँ, या ' + PHONE + '।',
+        en: 'For schools, colleges, hostels, apartments and campuses we have a commercial water conditioner that protects washrooms, hostels, kitchens and pipes — cutting scale and repairs by about 72 percent. One system for the whole campus, a free water check, and no electricity needed. I am opening the campus page, or call ' + PHONE + '.'
       },
       go: '/campus/', delay: 9000
     },
@@ -900,9 +903,9 @@
         en: ['which one', 'which product', 'which to buy', 'what should i buy', 'suggest', 'recommend', 'best for me', 'help me choose']
       },
       reply: {
-        te: 'పూర్తి ఇంటికి ఇంటి వాటర్ సాఫ్ట్‌నర్ మంచిది. కేవలం స్నానానికి షవర్ ఫిల్టర్, కుళాయి నీటికి ట్యాప్ ఫిల్టర్, బట్టలకు వాషింగ్ బాల్. ఏది కావాలో చెప్పండి, లేదా అన్నీ చూపిస్తాను.',
-        hi: 'पूरे घर के लिए घर का वाटर सॉफ्टनर अच्छा है। सिर्फ नहाने के लिए शॉवर फ़िल्टर, नल के पानी के लिए टैप फ़िल्टर, कपड़ों के लिए वॉशिंग बॉल। बताइए किसकी ज़रूरत है, या मैं सब दिखाती हूँ।',
-        en: 'For the whole house, the home Water Softener is best. For bathing only, the Shower Filter; for tap water, the Tap Filter; for laundry, the Washing Ball. Tell me your need, or I will show you all.'
+        te: 'పూర్తి ఇంటికి ఇంటి వాటర్ కండిషనర్ మంచిది. కేవలం స్నానానికి షవర్ ఫిల్టర్, కుళాయి నీటికి ట్యాప్ ఫిల్టర్, బట్టలకు వాషింగ్ బాల్. ఏది కావాలో చెప్పండి, లేదా అన్నీ చూపిస్తాను.',
+        hi: 'पूरे घर के लिए घर का वाटर कंडीशनर अच्छा है। सिर्फ नहाने के लिए शॉवर फ़िल्टर, नल के पानी के लिए टैप फ़िल्टर, कपड़ों के लिए वॉशिंग बॉल। बताइए किसकी ज़रूरत है, या मैं सब दिखाती हूँ।',
+        en: 'For the whole house, the home Water Conditioner is best. For bathing only, the Shower Filter; for tap water, the Tap Filter; for laundry, the Washing Ball. Tell me your need, or I will show you all.'
       },
       go: '/collection', delay: 6500
     },
@@ -1677,12 +1680,13 @@
   }
 
   // Auto-correct the recognised text toward D'Cal website words, so common
-  // mishearings ("the call", "shower filder", "soft ner") become the right term.
+  // mishearings ("the call", "shower filder", "condition er") become the right term,
+  // and so does the product's old name: what they said shows as Water Conditioner.
   // English-focused (Telugu/Hindi come back in native script and pass through).
   var CORRECTIONS = [
     [/\b(the\s*cal|the\s*call|dee?\s*cal|dycal|di\s*cal|deca[lr]|decal)\b/gi, "D'Cal"],
-    [/\bwater\s*soft(?:e)?ner\b/gi, 'water softener'],
-    [/\bsoft(?:e)?ner\b/gi, 'softener'],
+    [/\bwater\s*(?:soft\s*e?ner|condition\s*[eao]?r)\b/gi, 'water conditioner'],
+    [/\b(?:soft\s*e?ner|condition\s+er|condition[ao]r)\b/gi, 'conditioner'],
     [/\bshower\s*(?:head\s*)?fil(?:t|d)er\b/gi, 'shower filter'],
     [/\btap\s*fil(?:t|d)er\b/gi, 'tap filter'],
     [/\bwashing\s*(?:machine\s*)?(?:ball|bowl|bal)\b/gi, 'washing machine ball'],
@@ -2631,7 +2635,12 @@
   // Keep letters (\p{L}), numbers (\p{N}) AND combining marks (\p{M}) — the last is
   // essential: Telugu/Devanagari vowel signs (matras) are marks, not letters, so
   // stripping them would shred words like "కొనాలి" / "खरीदें" and break matching.
-  function norm(s) { return (' ' + (s || '').toLowerCase().replace(/[^\p{L}\p{N}\p{M}\s]/gu, ' ').replace(/\s+/g, ' ') + ' '); }
+  function norm(s) { return (' ' + notOurs((s || '').toLowerCase()).replace(/[^\p{L}\p{N}\p{M}\s]/gu, ' ').replace(/\s+/g, ' ') + ' '); }
+  // "hair conditioner", "air conditioner", "fabric conditioner": somebody else's
+  // product. Blanked to a word that is nobody's, the same length (productMarks
+  // counts characters), so it reads as a foreign subject and never as ours.
+  var NOT_OURS = /(?:\b(?:air|hair|fabric|cloth|clothes|laundry|leather)[\s-]*(?:conditioner|softener)|(?:एयर|हेयर|फैब्रिक)\s*(?:कंडीशनर|कंडिशनर|कन्डीशनर)|(?:ఎయిర్|హెయిర్|ఫ్యాబ్రిక్)\s*(?:కండిషనర్|కండీషనర్))/gi;
+  function notOurs(s) { return String(s || '').replace(NOT_OURS, function (m) { return new Array(m.length + 1).join('q'); }); }
 
   // all keyword strings for an intent (products use a flat array; others {te,hi,en})
   function keywordsOf(intent) {
@@ -3058,22 +3067,24 @@
     for (var w in NUM_WORDS) if (t.indexOf(' ' + w + ' ') !== -1 || (w.length > 2 && t.indexOf(w) !== -1)) return NUM_WORDS[w];
     return 0;
   }
-  var SHORT_NAME = { 'water-softener': 'Water Softener', 'shower-filter': 'Shower Filter', 'tap-filter': 'Tap Filter', 'washing-ball': 'Washing Machine Ball', 'tap-tile-cleaner': 'Tap & Tile Cleaner' };
+  var SHORT_NAME = { 'water-conditioner': 'Water Conditioner', 'shower-filter': 'Shower Filter', 'tap-filter': 'Tap Filter', 'washing-ball': 'Washing Machine Ball', 'tap-tile-cleaner': 'Tap & Tile Cleaner' };
   /* Which product a sentence names — by its own aliases, in all three scripts
      and with the spellings speech-to-text actually produces (वाशिंग and
-     वॉशिंग, సాఫ్ట్‌నర్ with and without the joiner). The LONGEST alias found
+     वॉशिंग, కండిషనర్ and కండీషనర్). The LONGEST alias found
      wins, which is what keeps "tap and tile cleaner" from being read as the
      tap filter. Deliberately not the intent scorer: a sentence with "cart" in
      it makes that scorer pick the cart page, not the product. */
   var PRODUCT_ALIAS = {
     'tap-tile-cleaner': ['tap and tile cleaner', 'tap & tile cleaner', 'tile cleaner', 'tap tile', 'cleaner', 'टाइल क्लीनर', 'क्लीनर', 'टाइल', 'టైల్ క్లీనర్', 'క్లీనర్', 'టైల్'],
-    'water-softener':   ['water softener', 'softener', 'softner', 'वॉटर सॉफ्टनर', 'वाटर सॉफ्टनर', 'सॉफ्टनर', 'सॉफ़्टनर', 'वॉटर सॉफ़्टनर', 'వాటర్ సాఫ్ట్‌నర్', 'వాటర్ సాఫ్ట్నర్', 'సాఫ్ట్‌నర్', 'సాఫ్ట్నర్', 'సాఫ్టనర్'],
+    'water-conditioner': ['water conditioner', 'conditioner', 'वॉटर कंडीशनर', 'वाटर कंडीशनर', 'कंडीशनर', 'कंडिशनर', 'कन्डीशनर', 'వాటర్ కండిషనర్', 'కండిషనర్', 'కండీషనర్',
+                         // its old name, as customers still say it
+                         'water softener', 'softener', 'softner', 'वॉटर सॉफ्टनर', 'वाटर सॉफ्टनर', 'सॉफ्टनर', 'सॉफ़्टनर', 'वॉटर सॉफ़्टनर', 'వాటర్ సాఫ్ట్‌నర్', 'వాటర్ సాఫ్ట్నర్', 'సాఫ్ట్‌నర్', 'సాఫ్ట్నర్', 'సాఫ్టనర్'],
     'shower-filter':    ['shower head filter', 'shower filter', 'shower', 'शावर फ़िल्टर', 'शावर फिल्टर', 'शावर', 'షవర్ ఫిల్టర్', 'షవర్'],
     'washing-ball':     ['washing machine ball', 'washing ball', 'washing machine', 'washing', 'वॉशिंग मशीन बॉल', 'वाशिंग मशीन बॉल', 'वॉशिंग बॉल', 'वाशिंग बॉल', 'वॉशिंग', 'वाशिंग', 'बॉल', 'వాషింగ్ మెషిన్ బాల్', 'వాషింగ్ బాల్', 'వాషింగ్', 'బాల్'],
     'tap-filter':       ['tap filter', 'tap', 'टैप फ़िल्टर', 'टैप फिल्टर', 'नल का फ़िल्टर', 'टैप', 'नल', 'ట్యాప్ ఫిల్టర్', 'టాప్ ఫిల్టర్', 'ట్యాప్', 'టాప్']
   };
   function productIn(text) {
-    var t = ' ' + String(text || '').toLowerCase().replace(/‌/g, '').replace(/\s+/g, ' ') + ' ';
+    var t = ' ' + notOurs(String(text || '').toLowerCase()).replace(/‌/g, '').replace(/\s+/g, ' ') + ' ';
     var best = null, bestLen = 0;
     for (var slug in PRODUCT_ALIAS) {
       var al = PRODUCT_ALIAS[slug];
@@ -3894,7 +3905,7 @@
       var kws = keywordsOf(INTENTS[i]);
       for (var k = 0; k < kws.length; k++) {
         // normalise with the SAME function the scorer uses, so invisible
-        // characters (the ZWNJ inside "సాఫ్ట్‌నర్") cannot cause a silent miss
+        // characters (a ZWNJ inside a Telugu word) cannot cause a silent miss
         var n = norm(kws[k]).trim();
         if (!n) continue;
         var parts = n.split(' ');
@@ -4063,8 +4074,9 @@
   var SPOT_NAMES = {
     'tap-tile-cleaner': ['tap and tile cleaner', 'tap & tile cleaner', 'tap tile cleaner', 'tile cleaner',
                          'टैप और टाइल क्लीनर', 'टाइल क्लीनर', 'ట్యాప్ అండ్ టైల్ క్లీనర్', 'టైల్ క్లీనర్'],
-    'water-softener':   ['water softener', 'softener', 'softner',
-                         'वॉटर सॉफ्टनर', 'वाटर सॉफ्टनर', 'सॉफ्टनर', 'వాటర్ సాఫ్ట్నర్', 'సాఫ్ట్నర్', 'సాఫ్టనర్'],
+    'water-conditioner': ['water conditioner', 'conditioner', 'वॉटर कंडीशनर', 'वाटर कंडीशनर', 'कंडीशनर', 'कंडिशनर', 'వాటర్ కండిషనర్', 'కండిషనర్', 'కండీషనర్',
+                         // its old name, as customers still say it
+                         'water softener', 'softener', 'softner', 'वॉटर सॉफ्टनर', 'वाटर सॉफ्टनर', 'सॉफ्टनर', 'వాటర్ సాఫ్ట్నర్', 'సాఫ్ట్నర్', 'సాఫ్టనర్'],
     'shower-filter':    ['shower head filter', 'shower filter',
                          'शॉवर हेड फिल्टर', 'शावर हेड फिल्टर', 'शॉवर फिल्टर', 'शावर फिल्टर', 'షవర్ హెడ్ ఫిల్టర్', 'షవర్ ఫిల్టర్'],
     'tap-filter':       ['tap filter', 'faucet filter',
@@ -4085,13 +4097,13 @@
   //    them. `at` is the character where the name starts, which is what lets
   //    the light follow her voice through a reply that names several.
   function productMarks(text) {
-    var t = spotNorm(text), taken = [], marks = [], i, k;
+    var t = notOurs(spotNorm(text)), taken = [], marks = [], i, k;
     for (i = 0; i < SPOT_LIST.length; i++) {
       var name = SPOT_LIST[i][0], latin = /^[a-z]/.test(name), from = 0, at;
       while ((at = t.indexOf(name, from)) !== -1) {
         var end = at + name.length;
         from = end;
-        // whole words only for the English names: "softener" is not in "fabricsoftener"
+        // whole words only for the English names: "tap filter" is not in "tap filtering"
         if (latin && (/[a-z]/.test(t.charAt(at - 1)) || /[a-rt-z]/.test(t.charAt(end)))) continue;
         for (k = 0; k < taken.length; k++) if (at < taken[k][1] && end > taken[k][0]) break;
         if (k < taken.length) continue;                  // part of a longer name already found

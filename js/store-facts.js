@@ -12,7 +12,7 @@
      3. a product page: "You save" by the price, delivery date + COD + damage
         cover under stock, two quiet "not sure?" links under the buttons, and
         the product's own points (store.json products) in place of the
-        softener's, which the page used to carry for every product
+        conditioner's, which the page used to carry for every product
      4. the cart: what they save on MRP, delivery, COD, one add-on suggestion
    (The wallet page, checkout and order confirmation say their lines in their
    own code: html/wallet.html, js/auth.js.)
@@ -311,7 +311,7 @@
     return { lead: 'Under ' + rupees(Math.floor(price / (months * 365 / 12)) + 1) + ' a day', text: life };
   }
 
-  // [data-pp-benefits] is the softener's list in product.html, so until now the
+  // [data-pp-benefits] is the conditioner's list in product.html, so until now the
   // Shower Filter's page promised "zero electricity, fits any tank". Each
   // product gets its own from store.json; the kit's is product.js markPageKit.
   // No gift / occasion lines here (Bhai Dooj, Diwali for parents, wedding,
@@ -351,7 +351,7 @@
   function paintProduct(F, S) {
     if (!document.querySelector('[data-pp-main]')) return;
     var C = F.catalog, slug = pageSlug();
-    if (!C[slug]) slug = 'water-softener';               // product.js leaves an unknown slug on the default (softener) page
+    if (!C[slug]) slug = 'water-conditioner';               // product.js leaves an unknown slug on the default (conditioner) page
     var p = C[slug];
     if (!p) return;
 
@@ -401,7 +401,7 @@
     { slug: 'tap-filter', when: ['shower-filter'], say: function (p) { return 'Complete the bathroom: add a Tap Filter for the wash basin, ' + rupees(priceOf(p)) + '.'; } },
     // its own catalog claims (less detergent, clothes that keep looking new),
     // not "soft water": the ball does not soften anything
-    { slug: 'washing-ball', when: ['water-softener', 'shower-filter', 'tap-filter'], say: function (p) { return 'Add a Washing Ball for ' + rupees(priceOf(p)) + ': less detergent, and clothes that keep looking new.'; } }
+    { slug: 'washing-ball', when: ['water-conditioner', 'shower-filter', 'tap-filter'], say: function (p) { return 'Add a Washing Ball for ' + rupees(priceOf(p)) + ': less detergent, and clothes that keep looking new.'; } }
   ];
   function addOnFor(F, slugs) {
     var hit = null;

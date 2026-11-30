@@ -7,15 +7,15 @@
   'use strict';
 
   // price and was (the MRP) are those on the product's own Amazon.in listing
-  // (`amazon`, its ASIN), so both stores give the same discount. The softener is
+  // (`amazon`, its ASIN), so both stores give the same discount. The conditioner is
   // the exception: ₹3,960, set 24 Oct 2026, not the ₹3,729 festival deal Amazon
   // had on 21 Oct. The shower filter is too: ₹1,699, set 4 Nov 2026, not Amazon's
   // ₹1,429. They must match data/catalog.json, which is what the server charges.
   var CATALOG = {
-    'water-softener': {
-      cat: 'Water Softener', title: "D'Cal Independent House Water Softener", rating: '4.9',
-      price: '₹3,960.00', was: '₹4,500.00', img: 'water-softener-card.jpg', amazon: 'B079BZF2W4',
-      desc: 'Drop-in tank softener for independent homes. Stops scaling, hair fall and skin irritation. Lasts 12 months per cartridge.'
+    'water-conditioner': {
+      cat: 'Water Conditioner', title: "D'Cal Independent House Water Conditioner", rating: '4.9',
+      price: '₹3,960.00', was: '₹4,500.00', img: 'water-conditioner-card.jpg', amazon: 'B079BZF2W4',
+      desc: 'Drop-in tank conditioner for independent homes. Stops scaling, hair fall and skin irritation. Lasts 12 months per cartridge.'
     },
     'shower-filter': {
       cat: 'Shower Filter', title: "D'Cal Shower Head Filter", rating: '4.8',
@@ -143,8 +143,8 @@
   }
 
   /* ---- 2c) the free Demo Kit's page ----
-     product.html is the softener's page, and the parts no catalog field fills
-     are the softener's. Each would be untrue of the kit: a star rating it has
+     product.html is the conditioner's page, and the parts no catalog field fills
+     are the conditioner's. Each would be untrue of the kit: a star rating it has
      none of, FREE SHIPPING / COD / warranty badges (on its own it ships for ₹99,
      prepaid, said only once the address is chosen: auth.js shippingShown), an
      install-and-cartridge FAQ. So they go, and its benefits become the wallet
@@ -211,7 +211,8 @@
   var HEART_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></svg>';
 
   var WISH_KEY = 'dcal_wishlist';
-  function getWish() { try { return JSON.parse(localStorage.getItem(WISH_KEY) || '[]'); } catch (e) { return []; } }
+  // a wishlist saved before 30 Nov 2026 holds the Water Conditioner's old slug
+  function getWish() { try { return JSON.parse(localStorage.getItem(WISH_KEY) || '[]').map(function (s) { return s === 'water-softener' ? 'water-conditioner' : s; }); } catch (e) { return []; } }
   function saveWish(a) { try { localStorage.setItem(WISH_KEY, JSON.stringify(a.slice(0, 200))); } catch (e) {} }
   function inWish(slug) { return getWish().indexOf(slug) > -1; }
   function toggleWish(slug) {

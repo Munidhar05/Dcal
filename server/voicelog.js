@@ -285,7 +285,7 @@ function summaryOf(session) {
 
 /* ---------- the AI review: a whole conversation read the way a person would ---------- */
 const REVIEW_PROMPT = [
-  "You audit conversations between customers and \"Saathi\", the voice shopping assistant of D'Cal (hard-water products: Water Softener, Shower Head Filter, Tap Filter, Washing Machine Ball, Tap and Tile Cleaner) on dcal.co.in. Customers speak Telugu, Hindi, English and other Indian languages; many cannot read.",
+  "You audit conversations between customers and \"Saathi\", the voice shopping assistant of D'Cal (hard-water products: Water Conditioner, Shower Head Filter, Tap Filter, Washing Machine Ball, Tap and Tile Cleaner) on dcal.co.in. Customers speak Telugu, Hindi, English and other Indian languages; many cannot read.",
   'You get the conversation as numbered lines: C = customer, S = Saathi, E = something that happened on the site. [wait Xs] is how long the customer waited after speaking until Saathi\'s voice started.',
   'Find EVERY place Saathi failed the customer: misunderstood them, answered something else, wrong or invented facts, wrong language, too long or too slow, said she did something that did not happen, did not finish what they asked (adding to cart, sign-in, address, coupon, checkout, payment), made them repeat, or left them stuck.',
   'Be concrete and fair: do not report what went fine. If nothing went wrong, issues is [].',

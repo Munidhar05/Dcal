@@ -1,5 +1,5 @@
 /* =========================================================
-   D'Cal — Hospital Water Softener Landing
+   D'Cal — Hospital Water Conditioner Landing
    Interactions & lead capture
 ========================================================= */
 (function () {
@@ -153,9 +153,9 @@
   });
 
   /* lead form -> /api/dealership (public, no login; emails sales + confirmation,
-     lands in admin "Dealers" tab). Tagged clearly as a hospital lead. */
+     lands in admin "Dealers" tab). Tagged clearly as an education/campus lead. */
   var API_BASE = (typeof window !== "undefined" && window.DCAL_API_BASE) || "";
-  var form = $("#hospitalForm"), note = $("#formNote");
+  var form = $("#campusForm"), note = $("#formNote");
 
   if (form) {
     var pin = form.querySelector('[name="pincode"]');
@@ -240,11 +240,12 @@
         city: raw.city,
         pincode: raw.pincode,
         state: form._detectedState || "",
-        businessType: "Hospital – " + (raw.facilityType || "Hospital"),
-        currentProducts: raw.beds || "",
-        message: "[HOSPITAL WATER ASSESSMENT] Facility: " + (raw.businessName || "-")
-          + " | Type: " + (raw.facilityType || "-")
-          + " | Beds: " + (raw.beds || "-")
+        businessType: "Campus – " + (raw.institutionType || "Education"),
+        currentProducts: raw.strength || "",
+        message: "[CAMPUS WATER CONSULTATION] Institution: " + (raw.businessName || "-")
+          + " | Type: " + (raw.institutionType || "-")
+          + " | Students/Strength: " + (raw.strength || "-")
+          + (raw.hostel ? " | Hostel: " + raw.hostel : "")
           + (raw.notes ? " | Notes: " + raw.notes : "")
       };
 

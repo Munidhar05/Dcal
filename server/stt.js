@@ -6,7 +6,7 @@
    api key and returns BOTH what they said and WHICH LANGUAGE they said it in:
 
        POST /api/stt   (body = audio bytes, Content-Type = audio/webm|mp4|…)
-       ->  { text: "నాకు వాటర్ సాఫ్ట్‌నర్ కావాలి", lang: "te", confidence: 0.99 }
+       ->  { text: "నాకు వాటర్ కండిషనర్ కావాలి", lang: "te", confidence: 0.99 }
 
    Why this exists: the browser's own Web Speech API cannot detect a language —
    you must tell it in advance which one to expect, which is exactly what we do

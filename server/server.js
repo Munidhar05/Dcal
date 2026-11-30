@@ -1115,12 +1115,12 @@ app.put('/api/users/:mobile/addresses', authCustomer, async (req, res) => {
 const COUPONS = {
   LX500: { type: 'flat', value: 500, min: 2000, oncePerUser: true, desc: '₹500 off orders over ₹2,000' },
   LX300: { type: 'flat', value: 300, min: 2000, oncePerUser: true, desc: '₹300 off orders over ₹2,000' },
-  YASEEN200: { type: 'flat', value: 200, slugs: ['water-softener', 'shower-filter', 'tap-filter'], oncePerUser: true,
-    desc: "₹200 off the Water Softener, Shower Head Filter or Tap Filter",
-    only: "the D'Cal Independent House Water Softener, Shower Head Filter or Tap Filter" },
-  VINAY200: { type: 'flat', value: 200, slugs: ['water-softener', 'shower-filter', 'tap-filter'], oncePerUser: true,
-    desc: "₹200 off the Water Softener, Shower Head Filter or Tap Filter",
-    only: "the D'Cal Independent House Water Softener, Shower Head Filter or Tap Filter" }
+  YASEEN200: { type: 'flat', value: 200, slugs: ['water-conditioner', 'shower-filter', 'tap-filter'], oncePerUser: true,
+    desc: "₹200 off the Water Conditioner, Shower Head Filter or Tap Filter",
+    only: "the D'Cal Independent House Water Conditioner, Shower Head Filter or Tap Filter" },
+  VINAY200: { type: 'flat', value: 200, slugs: ['water-conditioner', 'shower-filter', 'tap-filter'], oncePerUser: true,
+    desc: "₹200 off the Water Conditioner, Shower Head Filter or Tap Filter",
+    only: "the D'Cal Independent House Water Conditioner, Shower Head Filter or Tap Filter" }
 };
 /* A coupon carrying `slugs` is limited to those catalog products: it discounts only
    those lines, and is rejected outright when the cart holds none of them. Coupons
@@ -1191,7 +1191,7 @@ const KIT_PREPAID = "The Demo Kit's ₹" + KIT_SHIPPING.toLocaleString('en-IN') 
    the page states, word for word — and only when the customer ticks "Use
    wallet" in the order summary (`useWallet`; reaching the minimum never spends
    it by itself). Then the whole of it comes off at once: it is there to bring
-   the person who tested their water back for a softener or a filter, not to
+   the person who tested their water back for a conditioner or a filter, not to
    discount the next washing ball.
    There is no balance column to keep in step. Like a once-per-user coupon,
    the wallet is read off the orders: each carries what it put in
@@ -1241,8 +1241,16 @@ const byTitle = {};
 function normTitle(s) { return String(s || '').replace(/[’‘']/g, "'").replace(/\s+/g, ' ').trim().toLowerCase(); }
 Object.keys(CATALOG).forEach((slug) => { byTitle[normTitle(CATALOG[slug].title)] = slug; });
 function money(n) { return '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+/* The Water Softener became the Water Conditioner on 30 Nov 2026. Orders placed and
+   carts filled before that carry the old slug and name, and links to the old address
+   are out in the world: they all still mean this product. */
+const OLD_SLUG = 'water-softener', NEW_SLUG = 'water-conditioner';
+byTitle[normTitle("D'Cal Independent House Water Softener")] = NEW_SLUG;
 // the catalog slug a stored cart line is for (by slug, else by title), undefined if none
-function slugOf(it) { return (it && CATALOG[it.slug]) ? it.slug : byTitle[normTitle(it && (it.title || it.id))]; }
+function slugOf(it) {
+  if (it && it.slug === OLD_SLUG) return NEW_SLUG;
+  return (it && CATALOG[it.slug]) ? it.slug : byTitle[normTitle(it && (it.title || it.id))];
+}
 
 /* ---------- order numbers: DC + product no. + product code + running number ----------
    e.g. DC01WS00001. The code comes from the order's MAIN product (highest unit price),
@@ -1252,7 +1260,7 @@ function slugOf(it) { return (it && CATALOG[it.slug]) ? it.slug : byTitle[normTi
    exchange for a readable, product-tagged order number (public /track takes the number
    alone). Orders whose product can't be resolved fall back to the DC00XX##### series. */
 const PRODUCT_CODE = {
-  'water-softener':   { num: '01', code: 'WS' },   // D'Cal Independent House Water Softener
+  'water-conditioner':   { num: '01', code: 'WS' },   // D'Cal Independent House Water Conditioner
   'shower-filter':    { num: '02', code: 'SF' },   // D'Cal Shower Head Filter
   'tap-filter':       { num: '03', code: 'TF' },   // D'Cal Tap Filter
   'washing-ball':     { num: '04', code: 'WM' },   // D'Cal Washing Machine Ball
@@ -1279,7 +1287,7 @@ async function genOrderId(items) {
 // public image path for a cart line, resolved from the catalog (so the track page can
 // show the customer a picture of what they ordered). Empty string if it can't be matched.
 function itemImage(it) {
-  const slug = (it && CATALOG[it.slug]) ? it.slug : byTitle[normTitle(it && (it.title || it.id))];
+  const slug = slugOf(it);
   return (slug && CATALOG[slug].img) ? '/images/' + CATALOG[slug].img : '';
 }
 
@@ -1288,7 +1296,7 @@ function priceCart(items) {
   let subtotal = 0, ok = true; const lines = [];
   (Array.isArray(items) ? items : []).forEach((it) => {
     const qty = Math.max(1, Math.min(99, parseInt(it && it.qty, 10) || 1));
-    const slug = (it && CATALOG[it.slug]) ? it.slug : byTitle[normTitle(it && (it.title || it.id))];
+    const slug = slugOf(it);
     if (!slug) { ok = false; return; }
     subtotal += CATALOG[slug].price * qty;
     lines.push({ slug, qty, price: CATALOG[slug].price });
@@ -1842,23 +1850,35 @@ if (blog) {
   });
 }
 
+/* ---------- addresses from before the rename ----------
+   The product page and the product's own files moved from water-softener to
+   water-conditioner (30 Nov 2026). Shared links, blog posts, ads, WhatsApp previews
+   and order emails still point at the old addresses, so each moves on for good. */
+app.get([/^\/product\/water-softener\/?$/, /^\/(?:images|videos\/amazon|data\/amazon)\/water-softener[a-z0-9.-]*$/], (req, res) => {
+  const qs = req.originalUrl.slice(req.path.length);            // keep ?utm_…
+  res.redirect(301, req.path.replace(OLD_SLUG, NEW_SLUG).replace(/\/$/, '') + qs);
+});
+
 /* ---------- short URLs for the B2B landing pages ----------
-   The pages physically live in long-named folders (campus-water-softener/…), but
+   The pages physically live in long-named folders (campus-water-conditioner/…), but
    we expose them at short, clean paths (/campus, /hotel, /hospital, /partner). Each
    short path serves that folder's files, so the page's own relative assets
    (styles.css, script.js, images/…) keep resolving under the short URL. The old
    long URLs are permanently redirected to the short one so there's a single
    canonical address. Registered BEFORE the clean-URL/static handlers below. */
 const B2B_SHORT = [
-  ['campus',   'campus-water-softener'],
-  ['hotel',    'hotel-water-softener'],
-  ['hospital', 'hospital-water-softener'],
+  ['campus',   'campus-water-conditioner'],
+  ['hotel',    'hotel-water-conditioner'],
+  ['hospital', 'hospital-water-conditioner'],
   ['partner',  'become-a-business-partner'],
 ];
 B2B_SHORT.forEach(function (pair) {
   const short = pair[0], folder = pair[1];
   // old long URL (/folder, /folder/, /folder/index.html) -> short canonical /short/
-  app.get(['/' + folder, '/' + folder + '/', '/' + folder + '/index.html'], (req, res) => res.redirect(301, '/' + short + '/'));
+  const before = folder.replace(NEW_SLUG, OLD_SLUG);            // the folder's name until 30 Nov 2026
+  [...new Set([folder, before])].forEach((f) => {
+    app.get(['/' + f, '/' + f + '/', '/' + f + '/index.html'], (req, res) => res.redirect(301, '/' + short + '/'));
+  });
   // serve the folder's files under the short path; express.static redirects
   // "/short" (no slash) -> "/short/" so relative asset paths resolve correctly.
   app.use('/' + short, express.static(path.join(ROOT, folder)));
@@ -1871,7 +1891,7 @@ B2B_SHORT.forEach(function (pair) {
    /product?id=<slug> is 301-redirected to the clean path for one canonical URL. */
 app.get('/product', (req, res, next) => {
   const id = (req.query && req.query.id) ? String(req.query.id).replace(/[^a-z0-9-]/gi, '') : '';
-  if (id) return res.redirect(301, '/product/' + id);
+  if (id) return res.redirect(301, '/product/' + (id === OLD_SLUG ? NEW_SLUG : id));
   next();   // no slug -> fall through to the default product page
 });
 // Serve the product page with product-specific Open Graph / Twitter / JSON-LD meta

@@ -42,7 +42,18 @@
   function ordKey(m) { return 'dcal_orders:' + m; }
   // cart is tied to the logged-in user; a guest has no cart (adding requires login)
   function cartKey() { var m = sessionMobile(); return m ? 'dcal_cart:' + m : null; }
-  function cartGet() { var k = cartKey(); return k ? read(k, []) : []; }
+  function cartGet() { var k = cartKey(); return k ? renamedLines(read(k, [])) : []; }
+  // A cart filled before the Water Softener became the Water Conditioner (30 Nov 2026)
+  // holds the old slug, name and photo: show and add to it as the product it is now.
+  function renamedLines(list) {
+    (Array.isArray(list) ? list : []).forEach(function (it) {
+      if (!it || !/water[- ]softener/i.test([it.slug, it.id, it.title].join(' '))) return;
+      ['slug', 'id', 'title', 'image'].forEach(function (f) {
+        if (typeof it[f] === 'string') it[f] = it[f].replace(/water-softener/g, 'water-conditioner').replace(/Water Softener/g, 'Water Conditioner');
+      });
+    });
+    return list;
+  }
   function cartSave(c) { var k = cartKey(); if (k) write(k, c); }
   function cartCount() { return cartGet().reduce(function (n, i) { return n + (i.qty || 1); }, 0); }
   function orders() { var m = sessionMobile(); return m ? read(ordKey(m), []) : []; }
@@ -1641,18 +1652,18 @@
   var COUPONS = {
     LX500: { type: 'flat', value: 500, min: 2000, oncePerUser: true, desc: '₹500 off orders over ₹2,000' },
     LX300: { type: 'flat', value: 300, min: 2000, oncePerUser: true, desc: '₹300 off orders over ₹2,000' },
-    YASEEN200: { type: 'flat', value: 200, slugs: ['water-softener', 'shower-filter', 'tap-filter'], oncePerUser: true,
-      desc: "₹200 off the Water Softener, Shower Head Filter or Tap Filter",
-      only: "the D'Cal Independent House Water Softener, Shower Head Filter or Tap Filter" },
-    VINAY200: { type: 'flat', value: 200, slugs: ['water-softener', 'shower-filter', 'tap-filter'], oncePerUser: true,
-      desc: "₹200 off the Water Softener, Shower Head Filter or Tap Filter",
-      only: "the D'Cal Independent House Water Softener, Shower Head Filter or Tap Filter" }
+    YASEEN200: { type: 'flat', value: 200, slugs: ['water-conditioner', 'shower-filter', 'tap-filter'], oncePerUser: true,
+      desc: "₹200 off the Water Conditioner, Shower Head Filter or Tap Filter",
+      only: "the D'Cal Independent House Water Conditioner, Shower Head Filter or Tap Filter" },
+    VINAY200: { type: 'flat', value: 200, slugs: ['water-conditioner', 'shower-filter', 'tap-filter'], oncePerUser: true,
+      desc: "₹200 off the Water Conditioner, Shower Head Filter or Tap Filter",
+      only: "the D'Cal Independent House Water Conditioner, Shower Head Filter or Tap Filter" }
   };
   // A coupon carrying `slugs` only discounts those catalog products. A cart line
   // knows its slug when it was added from /product/<slug>; older lines carry just a
   // title, so fall back to matching that.
   var COUPON_TITLE2SLUG = {
-    "d'cal independent house water softener": 'water-softener',
+    "d'cal independent house water conditioner": 'water-conditioner',
     "d'cal shower head filter": 'shower-filter',
     "d'cal tap filter": 'tap-filter'
   };
@@ -2960,7 +2971,7 @@
   function onCartPage() { return !!document.getElementById('dcal-cart-root'); }
   function repaint() { updateCartBubbles(); if (onCartPage()) renderCartPage(); }
   function findInCart(cart, slug) { for (var i = 0; i < cart.length; i++) { if (String(cart[i].slug || cart[i].id || '') === slug) return i; } return -1; }
-  function wishList() { try { return JSON.parse(localStorage.getItem('dcal_wishlist') || '[]') || []; } catch (e) { return []; } }
+  function wishList() { try { return (JSON.parse(localStorage.getItem('dcal_wishlist') || '[]') || []).map(function (s) { return s === 'water-softener' ? 'water-conditioner' : s; }); } catch (e) { return []; } }
   function wishSave(a) {
     try { localStorage.setItem('dcal_wishlist', JSON.stringify(a.slice(0, 200))); } catch (e) {}
     document.querySelectorAll('[data-wish]').forEach(function (b) { b.classList.toggle('active', a.indexOf(b.getAttribute('data-wish')) > -1); });
