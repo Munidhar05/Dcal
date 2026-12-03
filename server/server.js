@@ -37,6 +37,63 @@ try { exportApi = require('./export'); } catch (e) { console.error('✗ orders e
 
 const app = express();
 app.set('trust proxy', 1);   // Render is a SINGLE proxy: req.protocol=https AND req.ip is the real client (not a spoofable X-Forwarded-For left value)
+
+/* ---------- one address: dcal.co.in ----------
+   dcal.co.in is the only live site. Every other name this service answers to moves
+   on for good (301) to the same page there, with the query (?utm_…, ?fbclid=)
+   riding along: www.dcal.co.in, the Render address dcal-tgjl.onrender.com, the old
+   Shopify domain dcalwater.com, and any domain pointed at this service later.
+   dcalwater.com was the Shopify store, still taking orders in Nov 2026 (#1197,
+   23 Nov) that never reached this site; its Shopify links (/products/<handle>,
+   /pages/<handle>, /policies/<handle>) land on this site's page for them.
+   Left alone, served wherever they arrive:
+   - /api/ — the Razorpay webhook, the blog ingest and the partner and export
+     readers may be set up with the Render address, and a redirect would drop
+     their POST body or their key
+   - anything but GET and HEAD, for the same reason
+   - a request with no real domain (localhost, an IP address, Render's internal
+     health check), so local runs and the platform keep working
+   The address is fixed here, not read from SITE_URL: Render already moves
+   www.dcal.co.in to dcal.co.in, so a SITE_URL of www would bounce forever. */
+const SITE_HOST = 'dcal.co.in';
+const SITE = 'https://' + SITE_HOST;
+const SHOPIFY_HOSTS = new Set(['dcalwater.com', 'www.dcalwater.com']);
+function isDomainName(h) {
+  return h.indexOf('.') > 0 && !/^[\d.]+$/.test(h) && h.indexOf(':') < 0 &&
+    h !== 'localhost' && !/\.localhost$/.test(h);
+}
+const SHOPIFY_PATHS = {
+  '/products/dcal-hard-water-softener':  '/product/water-conditioner',   // the same ₹3,960 product
+  '/products/dcal-shower-head-filter':   '/product/shower-filter',
+  '/products/dcal-tap-filter':           '/product/tap-filter',
+  '/products/dcal-washing-machine-ball': '/product/washing-ball',
+  '/products/dcal-tap-tile-cleaner':     '/product/tap-tile-cleaner',
+  '/pages/about': '/about', '/pages/contact': '/contact', '/pages/faq': '/faq', '/pages/legal': '/legal',
+  '/pages/shipping': '/shipping-returns', '/pages/track-order': '/track-order',
+  '/policies/privacy-policy': '/privacy-policy', '/policies/terms-of-service': '/legal',
+  '/policies/refund-policy': '/shipping-returns', '/policies/shipping-policy': '/shipping-returns'
+};
+function oldDomainTarget(p) {
+  const key = (p.toLowerCase().replace(/\/+$/, '') || '/')
+    .replace(/^\/collections\/[^/]+(?=\/products\/)/, '');   // /collections/all/products/x -> /products/x
+  if (SHOPIFY_PATHS[key]) return SHOPIFY_PATHS[key];
+  if (/^\/(collections|products)(\/|$)/.test(key)) return '/collections';
+  if (/^\/blogs(\/|$)/.test(key)) return '/blog';
+  if (/^\/cart\//.test(key)) return '/cart';                  // Shopify cart permalinks
+  // Shopify-only pages with nothing like them here: other pages and policies, the
+  // account area, checkout, and order-status links (/<shop id>/orders/…)
+  if (/^\/(pages|policies|account|checkouts?|\d+)(\/|$)/.test(key)) return '/';
+  return p;
+}
+app.use((req, res, next) => {
+  const host = String(req.hostname || '').toLowerCase().replace(/\.$/, '');
+  if (host === SITE_HOST || !isDomainName(host)) return next();
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  if (/^\/api(\/|$)/i.test(req.path)) return next();
+  const qs = req.originalUrl.slice(req.path.length);
+  const to = SHOPIFY_HOSTS.has(host) ? oldDomainTarget(req.path) : req.path;
+  res.redirect(301, SITE + to + qs);
+});
 // CORS: allow same-origin/no-origin (the storefront, curl, server-to-server) and an
 // explicit allowlist of our own domains — not every website on the internet.
 const CORS_ALLOW = [process.env.PUBLIC_BASE_URL, 'http://localhost:' + (process.env.PORT || 3000), 'http://127.0.0.1:' + (process.env.PORT || 3000)]
